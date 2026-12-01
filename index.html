@@ -152,7 +152,12 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: none;
       transition: transform 0.3s ease;
+    }
+
+    .door-wrapper.opened .door-inside img {
+      display: block;
     }
 
     .door-wrapper.opened:hover .door-inside img {
@@ -175,6 +180,7 @@
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
       z-index: 2;
       backface-visibility: hidden;
+      opacity: 1;
     }
 
     /* Maniglia dorata dello sportello */
@@ -206,7 +212,7 @@
       text-transform: uppercase;
       letter-spacing: 1px;
       color: var(--gold-light);
-      opacity: 0.9;
+      opacity: 0.95;
     }
 
     /* Casella disponibile (oggi o passata, non ancora aperta) */
@@ -228,8 +234,8 @@
     /* Casella bloccata (giorno futuro) */
     .door-wrapper.locked .door-front {
       background: linear-gradient(135deg, #2b3a34, #1b2622);
-      border-color: rgba(255,255,255,0.2);
-      opacity: 0.88;
+      border-color: rgba(255,255,255,0.25);
+      opacity: 1;
     }
 
     .door-wrapper.locked .door-number {
@@ -457,7 +463,7 @@
        ===================================================================== */
     const contenutiAvvento = [
       { giorno: 1,  foto: "distrutto.jpg",  frase: "Si parte! Ecco la mia faccia quando realizzo che è già dicembre." },
-      { giorno: 2,  foto: "ioefefe.jpg",  frase: "I rapper preferiti del tuo rapper preferito." },
+      { giorno: 2,  foto: "ioefefe.jpeg",  frase: "I rapper preferiti del tuo rapper preferito." },
       { giorno: 3,  foto: "groupby.jpg",  frase: "Can che abbaia non mordes" },
       { giorno: 4,  foto: "adnre.jpg",  frase: "Sborropeso?" },
       { giorno: 5,  foto: "basket.jpg",  frase: "Non si può giocare qui dentro a basket" },
