@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 Il Mio Cazzo nel Culo ho un canguro 🎄</title>
+  <!-- Font natalizi da Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0b251c;
+      --bg-light: #164233;
+      --red-xmas: #b81d24;
+      --red-dark: #7d1116;
+      --gold: #f5c542;
+      --gold-light: #ffe699;
+      --cream: #fdf8ee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      /* SFONDO PERSONALIZZATO: metti la tua foto (es. sfondo.jpg) nella cartella e cambia url("sfondo.jpg") */
+      background:
+        linear-gradient(rgba(11, 37, 28, 0.72), rgba(11, 37, 28, 0.85)),
+        url("sfondo.jpg") center / cover fixed no-repeat,
+        radial-gradient(circle at top, var(--bg-light), var(--bg-dark) 80%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      padding-bottom: 60px;
+    }
+
+    /* Sfondo neve animata */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Contenitore principale */
+    .container {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 30px 20px;
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    /* Intestazione natalizia */
+    header {
+      margin-bottom: 35px;
+    }
+
+    .lights {
+      font-size: 1.5rem;
+      letter-spacing: 6px;
+      margin-bottom: 10px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #fff, 0 0 10px var(--gold); }
+      to { text-shadow: 0 0 15px #fff, 0 0 25px #ff4d4d; }
+    }
+
+    h1 {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      color: var(--gold);
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: #d9ece4;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Avviso / Messaggio dinamico */
+    #toast {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--red-xmas);
+      border: 2px solid var(--gold);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      z-index: 1000;
+      transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      text-align: center;
+      max-width: 90%;
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Griglia bloccata: 3 in orizzontale x 8 in verticale (24 caselle) */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(8, auto);
+      gap: 16px;
+      perspective: 1200px;
+    }
+
+    /* Singola casella */
+    .door-wrapper {
+      aspect-ratio: 1 / 1;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Interno della casella (dietro lo sportello) */
+    .door-inside {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: #102a20;
+      border: 2px solid var(--gold);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+    }
+
+    .door-inside img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .door-wrapper.opened:hover .door-inside img {
+      transform: scale(1.08);
+    }
+
+    /* Sportello / Finestrella 3D */
+    .door-front {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--red-xmas), var(--red-dark));
+      border: 2px dashed var(--gold);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform-origin: left center;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+      z-index: 2;
+      backface-visibility: hidden;
+    }
+
+    /* Maniglia dorata dello sportello */
+    .door-front::after {
+      content: '';
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 6px var(--gold-light);
+    }
+
+    .door-number {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 700;
+      color: var(--gold);
+      text-shadow: 2px 2px 0px rgba(0,0,0,0.4);
+      line-height: 1;
+    }
+
+    .door-status {
+      font-size: clamp(0.6rem, 2vw, 0.75rem);
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold-light);
+      opacity: 0.9;
+    }
+
+    /* Casella disponibile (oggi o passata, non ancora aperta) */
+    .door-wrapper.unlocked .door-front {
+      border-style: solid;
+      box-shadow: 0 0 18px rgba(245, 197, 66, 0.35);
+    }
+
+    .door-wrapper.unlocked:hover .door-front {
+      transform: rotateY(-18deg);
+    }
+
+    /* Casella già aperta */
+    .door-wrapper.opened .door-front {
+      transform: rotateY(-115deg);
+      pointer-events: none;
+    }
+
+    /* Casella bloccata (giorno futuro) */
+    .door-wrapper.locked .door-front {
+      background: linear-gradient(135deg, #2b3a34, #1b2622);
+      border-color: rgba(255,255,255,0.2);
+      opacity: 0.88;
+    }
+
+    .door-wrapper.locked .door-number {
+      color: #9eb3aa;
+    }
+
+    /* Animazione "No, non puoi ancora!" */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px) rotate(-2deg); }
+      40% { transform: translateX(6px) rotate(2deg); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .shake {
+      animation: shake 0.4s ease;
+    }
+
+    /* Finestra Modale (Foto ingrandita + Didascalia + Reazioni) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 16, 12, 0.88);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: linear-gradient(180deg, #173f31, #0e2920);
+      border: 3px solid var(--gold);
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+      transform: scale(0.85);
+      transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: var(--red-xmas);
+      color: #fff;
+      border: 2px solid var(--gold);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-day-title {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .modal-img-box {
+      width: 100%;
+      max-height: 55vh;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(245, 197, 66, 0.5);
+      margin-bottom: 14px;
+      background: #081812;
+    }
+
+    .modal-img-box img {
+      width: 100%;
+      height: auto;
+      max-height: 55vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .modal-caption {
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: var(--cream);
+      background: rgba(0, 0, 0, 0.25);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* Pulsanti reazioni emoji */
+    .reactions-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .reaction-btn {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1.5px solid rgba(245, 197, 66, 0.45);
+      color: var(--cream);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.95rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .reaction-btn:hover {
+      transform: scale(1.06);
+      background: rgba(245, 197, 66, 0.16);
+    }
+
+    .reaction-btn.active {
+      background: rgba(184, 29, 36, 0.65);
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(245, 197, 66, 0.35);
+    }
+
+    /* Barra test discreta in basso */
+    .dev-bar {
+      margin-top: 45px;
+      font-size: 0.85rem;
+      color: #88a89b;
+    }
+
+    .dev-bar button {
+      background: transparent;
+      border: 1px solid #88a89b;
+      color: #d9ece4;
+      padding: 5px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-left: 8px;
+      font-size: 0.8rem;
+    }
+
+    .dev-bar button:hover {
+      background: rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Musica di sottofondo (metti musica.mp3 nella cartella del sito) -->
+  <audio id="bg-music" src="musica.mp3" loop preload="auto"></audio>
+
+  <!-- Neve animata -->
+  <canvas id="snow-canvas"></canvas>
+
+  <div class="container">
+    <header>
+      <div class="lights">🎄🍆💦🎅🏾🎁🥵🔥</div>
+      <h1>CalenDario del Martyr</h1>
+      <p class="subtitle">Una mia perla(madonna) foto-gra(zie a te)-fica al giorno fino a Pasqua.</p>
+    </header>
+
+    <!-- Qui vengono generate le 24 caselle (3x8) -->
+    <main class="calendar-grid" id="calendar-grid"></main>
+
+    <!-- Pulsante per testare tutte le caselle prima di pubblicarlo -->
+    <div class="dev-bar">
+      <span>Vuoi provare ad aprirle tutte adesso?</span>
+      <button id="toggle-preview">Attiva Modalità Anteprima</button>
+    </div>
+  </div>
+
+  <!-- Messaggio a comparsa per caselle bloccate -->
+  <div id="toast"></div>
+
+  <!-- Modale con foto, frase e reazioni -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close" aria-label="Chiudi">✕</button>
+      <div class="modal-day-title" id="modal-title">1 Dicembre</div>
+      <div class="modal-img-box">
+        <img id="modal-img" src="" alt="Foto del giorno" />
+      </div>
+      <p class="modal-caption" id="modal-caption"></p>
+      <div class="reactions-bar" id="reactions-bar"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       0. MUSICA DI SOTTOFONDO (PARTE AL PRIMO CLICK OVUNQUE)
+       ===================================================================== */
+    const bgMusic = document.getElementById('bg-music');
+    bgMusic.volume = 0.35;
+
+    document.addEventListener('pointerdown', () => {
+      bgMusic.play().catch(() => {});
+    }, { capture: true, once: true });
+
+    /* =====================================================================
+       1. PERSONALIZZA QUI LE TUE 24 FOTO E DIDASCALIE DIVERTENTI
+       Metti le foto nella stessa cartella di questo file: 1.jpg, 2.jpg...
+       ===================================================================== */
+    const contenutiAvvento = [
+      { giorno: 1,  foto: "distrutto.jpg",  frase: "Si parte! Ecco la mia faccia quando realizzo che è già dicembre." },
+      { giorno: 2,  foto: "ioefefe.jpg",  frase: "I rapper preferiti del tuo rapper preferito." },
+      { giorno: 3,  foto: "groupby.jpg",  frase: "Can che abbaia non mordes" },
+      { giorno: 4,  foto: "adnre.jpg",  frase: "Sborropeso?" },
+      { giorno: 5,  foto: "basket.jpg",  frase: "Non si può giocare qui dentro a basket" },
+      { giorno: 6,  foto: "cardib.jpg",  frase: "Carbi d." },
+      { giorno: 7,  foto: "ciollaG.jpg",  frase: "Questa è per siscsscsc." },
+      { giorno: 8,  foto: "doemacqua.jpg",  frase: "Sta bevendo il mio piscio gluglu" },
+      { giorno: 9,  foto: "occhi.jpg",  frase: "Hai degli occhi assurdi" },
+      { giorno: 10, foto: "fe.jpg", frase: "Kanye west" },
+      { giorno: 11, foto: "occhialona.jpg", frase: "Che occhi assurdi che hai." },
+      { giorno: 12, foto: "stella.jpg", frase: "Ciao Stellina sei bellissima <3." },
+      { giorno: 13, foto: "occhialisus.jpg", frase: "dome così faresti sesso con me?" },
+      { giorno: 14, foto: "donkey.jpg", frase: "io con te farei sesso si." },
+      { giorno: 15, foto: "15.jpg", frase: "Giorno 15: Meno 10 giorni a Natale! Panico regali attivo." },
+      { giorno: 16, foto: "16.jpg", frase: "Giorno 16: Modello per caso (molto per caso)." },
+      { giorno: 17, foto: "17.jpg", frase: "Giorno 17: Qui stavo chiaramente dicendo una cavolata." },
+      { giorno: 18, foto: "18.jpg", frase: "Giorno 18: Foto sponsorizzata dalla mancanza di sonno." },
+      { giorno: 19, foto: "19.jpg", frase: "Giorno 19: Ultime fatiche prima delle abbuffate." },
+      { giorno: 20, foto: "20.jpg", frase: "Giorno 20: Outfit natalizio approvato da nessuno." },
+      { giorno: 21, foto: "21.jpg", frase: "Giorno 21: Solstizio d'inverno, ma dentro fa caldissimo." },
+      { giorno: 22, foto: "22.jpg", frase: "Giorno 22: Ormai siamo in modalità festiva irreversibile." },
+      { giorno: 23, foto: "23.jpg", frase: "Giorno 23: Domani è la Vigilia, preparate gli stomaci!" },
+      { giorno: 24, foto: "24.jpg", frase: "Giorno 24: BUONA VIGILIA RAGAZZI! 🎅🥂 Grazie per aver aperto tutte le caselle!" }
+    ];
+
+    /* Frasi ironiche quando cliccano su una casella futura */
+    const frasiBloccate = [
+      "Sono dietro di te coglione di merda bastardo fottuto infame",
+      "Accort che arriva u mommochicchio",
+      "Rdo",
+      "Se ni' mondo esistesse un po' di bene e ognun si honsiderasse suo fratello, ci sarebbe meno pensieri e meno pene e il mondo ne sarebbe assai più bello."
+    ];
+
+    const EMOJI_LIST = ["😂", "🔥", "💀", "❤️"];
+
+    /* =====================================================================
+       2. LOGICA DEL CALENDARIO E REAZIONI
+       ===================================================================== */
+    const grid = document.getElementById('calendar-grid');
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalImg = document.getElementById('modal-img');
+    const modalCaption = document.getElementById('modal-caption');
+    const reactionsBar = document.getElementById('reactions-bar');
+    const modalClose = document.getElementById('modal-close');
+    const toast = document.getElementById('toast');
+    const togglePreviewBtn = document.getElementById('toggle-preview');
+
+    let previewMode = false;
+    let currentDay = null;
+    let openedDays = JSON.parse(localStorage.getItem('avvento_aperti') || '[]');
+    let reactionsData = JSON.parse(localStorage.getItem('avvento_reazioni') || '{}');
+
+    function getDayReactions(giorno) {
+      if (!reactionsData[giorno]) {
+        const counts = {};
+        EMOJI_LIST.forEach((e) => (counts[e] = 0));
+        reactionsData[giorno] = { counts, mine: [] };
+      }
+      return reactionsData[giorno];
+    }
+
+    function renderReactions(giorno) {
+      const state = getDayReactions(giorno);
+      reactionsBar.innerHTML = '';
+
+      EMOJI_LIST.forEach((emoji) => {
+        const count = state.counts[emoji] || 0;
+        const isMine = state.mine.includes(emoji);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `reaction-btn ${isMine ? 'active' : ''}`;
+        btn.innerHTML = `<span>${emoji}</span><span>${count}</span>`;
+
+        btn.addEventListener('click', () => {
+          const currentState = getDayReactions(giorno);
+          const idx = currentState.mine.indexOf(emoji);
+          if (idx === -1) {
+            currentState.mine.push(emoji);
+            currentState.counts[emoji] = (currentState.counts[emoji] || 0) + 1;
+          } else {
+            currentState.mine.splice(idx, 1);
+            currentState.counts[emoji] = Math.max(0, (currentState.counts[emoji] || 0) - 1);
+          }
+          localStorage.setItem('avvento_reazioni', JSON.stringify(reactionsData));
+          renderReactions(giorno);
+        });
+
+        reactionsBar.appendChild(btn);
+      });
+    }
+
+    function getMaxUnlockedDay() {
+      if (previewMode) return 24;
+      const oggi = new Date();
+      const mese = oggi.getMonth(); // 0 = Gennaio, 11 = Dicembre
+      const giorno = oggi.getDate();
+
+      if (mese === 11) {
+        return Math.min(giorno, 24);
+      }
+      return 0;
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    function openModal(item) {
+      currentDay = item.giorno;
+      modalTitle.textContent = `🎁 ${item.giorno} Dicembre`;
+      modalImg.src = item.foto;
+      modalImg.onerror = () => {
+        modalImg.src = `https://placehold.co/600x600/164233/f5c542?text=Metti+qui+${item.foto}`;
+      };
+      modalCaption.textContent = item.frase;
+      renderReactions(item.giorno);
+      modal.classList.add('active');
+    }
+
+    function renderCalendar() {
+      grid.innerHTML = '';
+      const maxDay = getMaxUnlockedDay();
+
+      contenutiAvvento.forEach((item) => {
+        const isUnlocked = item.giorno <= maxDay;
+        const isOpened = openedDays.includes(item.giorno) && isUnlocked;
+
+        const wrapper = document.createElement('div');
+        wrapper.className = `door-wrapper ${isUnlocked ? 'unlocked' : 'locked'} ${isOpened ? 'opened' : ''}`;
+
+        wrapper.innerHTML = `
+          <div class="door-inside">
+            <img src="${item.foto}" alt="Giorno ${item.giorno}" onerror="this.src='https://placehold.co/300x300/164233/f5c542?text=+${item.giorno}'">
+          </div>
+          <div class="door-front">
+            <span class="door-number">${item.giorno}</span>
+            <span class="door-status">${isUnlocked ? 'Apri ✨' : '🔒 Bloccato'}</span>
+          </div>
+        `;
+
+        wrapper.addEventListener('click', () => {
+          if (!isUnlocked) {
+            wrapper.classList.remove('shake');
+            void wrapper.offsetWidth;
+            wrapper.classList.add('shake');
+            const randomMsg = frasiBloccate[Math.floor(Math.random() * frasiBloccate.length)];
+            showToast(randomMsg);
+            return;
+          }
+
+          if (!wrapper.classList.contains('opened')) {
+            wrapper.classList.add('opened');
+            if (!openedDays.includes(item.giorno)) {
+              openedDays.push(item.giorno);
+              localStorage.setItem('avvento_aperti', JSON.stringify(openedDays));
+            }
+            setTimeout(() => openModal(item), 480);
+          } else {
+            openModal(item);
+          }
+        });
+
+        grid.appendChild(wrapper);
+      });
+    }
+
+    modalClose.addEventListener('click', () => modal.classList.remove('active'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('active');
+    });
+
+    togglePreviewBtn.addEventListener('click', () => {
+      previewMode = !previewMode;
+      togglePreviewBtn.textContent = previewMode
+        ? 'Disattiva Modalità Anteprima'
+        : 'Attiva Modalità Anteprima';
+      showToast(previewMode ? '🔓 Tutte le 24 caselle sbloccate per il test!' : '🔒 Tornato alla data reale');
+      renderCalendar();
+    });
+
+    renderCalendar();
+
+    /* =====================================================================
+       3. EFFETTO NEVE CHE CADE SULLO SFONDO
+       ===================================================================== */
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const snowflakes = Array.from({ length: 75 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 3.5 + 1,
+      d: Math.random() * 1 + 0.4,
+      swing: Math.random() * Math.PI * 2
+    }));
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.beginPath();
+      for (const f of snowflakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      }
+      ctx.fill();
+
+      for (const f of snowflakes) {
+        f.y += f.d;
+        f.swing += 0.015;
+        f.x += Math.sin(f.swing) * 0.6;
+        if (f.y > height) {
+          f.y = -5;
+          f.x = Math.random() * width;
+        }
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+  </script>
+</body>
+</html>
