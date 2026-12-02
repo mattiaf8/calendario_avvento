@@ -236,6 +236,11 @@
       color: #9eb3aa;
     }
 
+      /* Finché la casella non è aperta, l'immagine interna non si vede */
+      .door-wrapper:not(.opened) .door-inside img {
+          visibility: hidden;
+      }
+
     /* Animazione "No, non puoi ancora!" */
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -341,11 +346,12 @@
     }
 
     /* Barra test discreta in basso */
-    .dev-bar {
-      margin-top: 45px;
-      font-size: 0.85rem;
-      color: #88a89b;
-    }
+      .dev-bar {
+          display: none; 
+          margin-top: 45px;
+          font-size: 0.85rem;
+          color: #88a89b;
+      }
 
     .dev-bar button {
       background: transparent;
@@ -421,12 +427,12 @@
        Metti le foto nella stessa cartella di questo file.
        ===================================================================== */
     const PHOTOS = [
-      { foto: "distrutto.jpg",   frase: "Si parte! Ecco la mia faccia quando realizzo che è già dicembre." },
+      { foto: "distrutto.jpg",   frase: "ecco la mia faccia quando realizza che nanni mi darà il culo" },
       { foto: "ioefefe.jpg",     frase: "I rapper preferiti del tuo rapper preferito." },
       { foto: "groupby.jpg",     frase: "Can che abbaia non mordes" },
       { foto: "adnre.jpg",       frase: "Sborropeso?" },
       { foto: "basket.jpg",      frase: "Non si può giocare qui dentro a basket" },
-      { foto: "cardib.jpg",      frase: "Carbi d." },
+      { foto: "cardib.jpg",      frase: "Mautaro Lartinez" },
       { foto: "ciollaG.jpg",     frase: "Questa è per siscsscsc." },
       { foto: "doemacqua.jpg",   frase: "Sta bevendo il mio piscio gluglu" },
       { foto: "occhi.jpg",       frase: "Hai degli occhi assurdi" },
@@ -435,13 +441,13 @@
       { foto: "stella.jpg",      frase: "Ciao Stellina sei bellissima <3." },
       { foto: "occhialisus.jpg", frase: "dome così faresti sesso con me?" },
       { foto: "donkey.jpg",      frase: "io con te farei sesso si." },
-      { foto: "15.jpg",          frase: "Meno 10 giorni a Natale! Panico regali attivo." },
-      { foto: "16.jpg",          frase: "Modello per caso (molto per caso)." },
-      { foto: "17.jpg",          frase: "Qui stavo chiaramente dicendo una cavolata." },
-      { foto: "18.jpg",          frase: "Foto sponsorizzata dalla mancanza di sonno." },
-      { foto: "19.jpg",          frase: "Ultime fatiche prima delle abbuffate." },
-      { foto: "20.jpg",          frase: "Outfit natalizio approvato da nessuno." },
-      { foto: "21.jpg",          frase: "Solstizio d'inverno, ma dentro fa caldissimo." },
+      { foto: "token.gif",          frase: "OH CAZZO OH CAZZO NO VABBE NON CI CREDO UN TOKEN UOOOOOOOOOOOOOO" },
+      { foto: "trio.jpg",          frase: "gervinho, doumbia, ibarbo" },
+      { foto: "dmdm.jpg",          frase: "10 sbleuri boca culo" },
+      { foto: "fozza.jpg",          frase: "il cecca ci ama ancora per quella serata" },
+      { foto: "mexico.jpg", frase: "¡Señores! Les voy a decir quién soy.Yo soy Pablo Emilio Escobar Gaviria...Plata o plomo." },
+      { foto: "scary.jpg",          frase: "nanni alla mattina (non l'ha mai visto nessuno)" },
+      { foto: "sexy.jpg",          frase: "top 3 after sex" },
       { foto: "22.jpg",          frase: "Ormai siamo in modalità festiva irreversibile." },
       { foto: "23.jpg",          frase: "Domani è la Vigilia, preparate gli stomaci!" },
       { foto: "24.jpg",          frase: "BUONA VIGILIA RAGAZZI! 🎅🥂 Grazie per aver aperto tutte le caselle!" }
@@ -454,6 +460,86 @@
       "Rdo",
       "Se ni' mondo esistesse un po' di bene e ognun si honsiderasse suo fratello, ci sarebbe meno pensieri e meno pene e il mondo ne sarebbe assai più bello."
     ];
+
+/* =====================================================================
+SUONI (sintetizzati nel browser, nessun file audio necessario)
+===================================================================== */
+const FOTO_VITTORIA = "token.gif";
+const FOTO_HORROR = "scary.jpg";
+
+let audioCtx = null;
+
+function getAudioCtx() {
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+}
+
+function nota(ctx, freq, inizio, durata, tipo, volume) {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = tipo;
+    osc.frequency.setValueAtTime(freq, inizio);
+    gain.gain.setValueAtTime(0.0001, inizio);
+    gain.gain.exponentialRampToValueAtTime(volume, inizio + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, inizio + durata);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(inizio);
+    osc.stop(inizio + durata + 0.05);
+}
+
+/* Vittoria: arpeggio ascendente + accordo finale (circa 3 secondi) */
+function suonoVittoria() {
+    const ctx = getAudioCtx();
+    const t = ctx.currentTime;
+    const arpeggio = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568];
+    arpeggio.forEach((f, i) => nota(ctx, f, t + i * 0.15, 0.25, "square", 0.12));
+    [783.99, 987.77, 1174.66, 1567.98].forEach((f) =>
+        nota(ctx, f, t + 1.0, 2.0, "triangle", 0.18)
+    );
+}
+
+/* Horror: drone grave che scende + stridio dissonante (circa 3 secondi) */
+function suonoHorror() {
+    const ctx = getAudioCtx();
+    const t = ctx.currentTime;
+    const durata = 3;
+
+    // Drone grave filtrato
+    const drone = ctx.createOscillator();
+    const droneGain = ctx.createGain();
+    const filtro = ctx.createBiquadFilter();
+    drone.type = "sawtooth";
+    drone.frequency.setValueAtTime(55, t);
+    drone.frequency.linearRampToValueAtTime(40, t + durata);
+    filtro.type = "lowpass";
+    filtro.frequency.value = 300;
+    droneGain.gain.setValueAtTime(0.0001, t);
+    droneGain.gain.exponentialRampToValueAtTime(0.25, t + 0.5);
+    droneGain.gain.exponentialRampToValueAtTime(0.0001, t + durata);
+    drone.connect(filtro).connect(droneGain).connect(ctx.destination);
+    drone.start(t);
+    drone.stop(t + durata + 0.1);
+
+    // Stridio che scende, dopo un secondo
+    const stridio = ctx.createOscillator();
+    const stridioGain = ctx.createGain();
+    stridio.type = "sine";
+    stridio.frequency.setValueAtTime(880, t + 1);
+    stridio.frequency.exponentialRampToValueAtTime(220, t + durata);
+    stridioGain.gain.setValueAtTime(0.0001, t + 1);
+    stridioGain.gain.exponentialRampToValueAtTime(0.08, t + 1.2);
+    stridioGain.gain.exponentialRampToValueAtTime(0.0001, t + durata);
+    stridio.connect(stridioGain).connect(ctx.destination);
+    stridio.start(t + 1);
+    stridio.stop(t + durata + 0.1);
+
+    // Due colpi cupi, come un battito
+    nota(ctx, 60, t + 0.3, 0.4, "sine", 0.3);
+    nota(ctx, 55, t + 0.9, 0.4, "sine", 0.3);
+}
 
     /* =====================================================================
        3. PROGRAMMAZIONE DEI GIORNI PER UTENTE
@@ -588,16 +674,21 @@
             return;
           }
 
-          if (!wrapper.classList.contains('opened')) {
-            wrapper.classList.add('opened');
-            if (!openedDays.includes(item.giorno)) {
-              openedDays.push(item.giorno);
-              localStorage.setItem('avvento_aperti_' + currentUser, JSON.stringify(openedDays));
+            if (!wrapper.classList.contains('opened')) {
+                wrapper.classList.add('opened');
+                if (!openedDays.includes(item.giorno)) {
+                    openedDays.push(item.giorno);
+                    localStorage.setItem('avvento_aperti_' + currentUser, JSON.stringify(openedDays));
+                }
+
+                // Suono solo alla prima apertura della casella
+                if (item.foto === FOTO_VITTORIA) suonoVittoria();
+                if (item.foto === FOTO_HORROR) suonoHorror();
+
+                setTimeout(() => openModal(item), 480);
+            } else {
+                openModal(item);
             }
-            setTimeout(() => openModal(item), 480);
-          } else {
-            openModal(item);
-          }
         });
 
         grid.appendChild(wrapper);
