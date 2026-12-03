@@ -31,7 +31,7 @@
       /* SFONDO PERSONALIZZATO: metti la tua foto (es. sfondo.jpg) nella cartella e cambia url("sfondo.jpg") */
       background:
         linear-gradient(rgba(11, 37, 28, 0.72), rgba(11, 37, 28, 0.85)),
-        url("sfondo.jpg") center / cover fixed no-repeat,
+        url("sfondoo.jpg") center / cover fixed no-repeat,
         radial-gradient(circle at top, var(--bg-light), var(--bg-dark) 80%);
       color: var(--cream);
       min-height: 100vh;
@@ -347,7 +347,7 @@
 
     /* Barra test discreta in basso */
       .dev-bar {
-          display: none; 
+          /* display: none; */
           margin-top: 45px;
           font-size: 0.85rem;
           color: #88a89b;
@@ -427,30 +427,38 @@
        Metti le foto nella stessa cartella di questo file.
        ===================================================================== */
     const PHOTOS = [
-      { foto: "distrutto.jpg",   frase: "ecco la mia faccia quando realizza che nanni mi darà il culo" },
-      { foto: "ioefefe.jpg",     frase: "I rapper preferiti del tuo rapper preferito." },
-      { foto: "groupby.jpg",     frase: "Can che abbaia non mordes" },
-      { foto: "adnre.jpg",       frase: "Sborropeso?" },
-      { foto: "basket.jpg",      frase: "Non si può giocare qui dentro a basket" },
-      { foto: "cardib.jpg",      frase: "Mautaro Lartinez" },
-      { foto: "ciollaG.jpg",     frase: "Questa è per siscsscsc." },
-      { foto: "doemacqua.jpg",   frase: "Sta bevendo il mio piscio gluglu" },
-      { foto: "occhi.jpg",       frase: "Hai degli occhi assurdi" },
-      { foto: "fe.jpg",          frase: "Kanye west" },
-      { foto: "occhialona.jpg",  frase: "Che occhi assurdi che hai." },
-      { foto: "stella.jpg",      frase: "Ciao Stellina sei bellissima <3." },
-      { foto: "occhialisus.jpg", frase: "dome così faresti sesso con me?" },
-      { foto: "donkey.jpg",      frase: "io con te farei sesso si." },
-      { foto: "token.gif",          frase: "OH CAZZO OH CAZZO NO VABBE NON CI CREDO UN TOKEN UOOOOOOOOOOOOOO" },
-      { foto: "trio.jpg",          frase: "gervinho, doumbia, ibarbo" },
-      { foto: "dmdm.jpg",          frase: "10 sbleuri boca culo" },
-      { foto: "fozza.jpg",          frase: "il cecca ci ama ancora per quella serata" },
-      { foto: "mexico.jpg", frase: "¡Señores! Les voy a decir quién soy.Yo soy Pablo Emilio Escobar Gaviria...Plata o plomo." },
-      { foto: "scary.jpg",          frase: "nanni alla mattina (non l'ha mai visto nessuno)" },
-      { foto: "sexy.jpg",          frase: "top 3 after sex" },
-      { foto: "22.jpg",          frase: "Ormai siamo in modalità festiva irreversibile." },
-      { foto: "23.jpg",          frase: "Domani è la Vigilia, preparate gli stomaci!" },
-      { foto: "24.jpg",          frase: "BUONA VIGILIA RAGAZZI! 🎅🥂 Grazie per aver aperto tutte le caselle!" }
+        { foto: "distrutto.jpg",   frase: "ecco la mia faccia quando realizza che nanni mi darà il culo" },
+        { foto: "ioefefe.jpg",     frase: "I rapper preferiti del tuo rapper preferito." },
+        { foto: "groupby.jpg",     frase: "Can che abbaia non mordes" },
+        { foto: "adnre.jpg",       frase: "Sborropeso?" },
+        { foto: "basket.jpg",      frase: "Non si può giocare qui dentro a basket" },
+        { foto: "cardib.jpg",      frase: "Mautaro Lartinez" },
+        { foto: "buh.jpg", frase: "Sisca insegnaci a vivere ti prego😢😭🥀🥀🥀" },
+        { foto: "doemacqua.jpg",   frase: "Sta bevendo il mio piscio gluglu" },
+        { foto: "occhi.jpg",       frase: "Hai degli occhi assurdi" },
+        { foto: "fe.jpg",          frase: "Kanye west" },
+        { foto: "dom.jpg",  frase: "Sono le 3 del mattino, ti svegli tutto sudato, ai piedi del letto vedi lui, che fai?" },
+        { foto: "stella.jpg",      frase: "Ciao Stellina sei bellissima <3." },
+        { foto: "occhialisus.jpg", frase: "dome così faresti sesso con me?" },
+        { foto: "donkey.jpg",      frase: "io con te farei sesso si." },
+        { foto: "token.gif",          frase: "OH CAZZO OH CAZZO NO VABBE NON CI CREDO UN TOKEN UOOOOOOOOOOOOOO" },
+        { foto: "trio.jpg",          frase: "gervinho, doumbia, ibarbo" },
+        { foto: "dmdm.jpg",          frase: "10 sbleuri boca culo" },
+        { foto: "fozza.jpg",          frase: "il cecca ci ama ancora per quella serata" },
+        { foto: "mexico.jpg", frase: "¡Señores! Les voy a decir quién soy.Yo soy Pablo Emilio Escobar Gaviria...Plata o plomo." },
+        { foto: "scary.jpg",          frase: "nanni alla mattina (non l'ha mai visto nessuno)" },
+        { foto: "sexy.jpg",          frase: "top 3 after sex" },
+        { foto: "anni.jpg", frase: "Sono le 4.22 del mattino, ti svegli tutto pisciato, ai piedi del letto vedi lui tutto nudo, che fai?" },
+        { foto: "fuk.jpg",          frase: "Domani è la Vigilia, preparate gli stomaci!" },
+        { foto: "acab.jpg",          frase: "da sx a dx: Muhamamahd Bin Ladin, Rosa Parks e Lenny Kravitz " },
+        { foto: "allora.jpg", frase: "lo schiaccianoci" },
+        { foto: "ass.jpg", frase: "lo schiaccianoci 2.0" },
+        { foto: "mj.jpg", frase: "HIIHIIIII! Pronto Micheal? sono Jackson!" },
+        { foto: "3euro.jpg", frase: "uo che culo hai trovato 3€ per terra" },
+        { foto: "sorr.jpg", frase: "Mi dissero che per farla innamorare dovevo farla ridere... Ma ogni volta che ride, m'innamoro io!" },
+        { foto: "vmax.jpg", frase: "BRUUU FULL ART PORCODIO" },
+        { foto: "uccello.jpg", frase: "vola un'aquila nel cielooooooooo" },
+        { foto: "pula.jpg", frase: "attenzione! controllo palle!!! favorire palle e pisello, grazie" },
     ];
 
     /* Frasi ironiche quando cliccano su una casella futura */
@@ -565,18 +573,31 @@ function suonoHorror() {
       };
     }
 
+    const NUM_GIORNI = 24;
+
     function scheduleForUser(userId) {
-      const rand = mulberry32(hashString(userId));
-      const days = PHOTOS.map((_, i) => i + 1);
+        const rand = mulberry32(hashString(userId));
 
-      for (let i = days.length - 1; i > 0; i--) {
-        const j = Math.floor(rand() * (i + 1));
-        [days[i], days[j]] = [days[j], days[i]];
-      }
+        // Mescola l'intero pool di foto, con seed legato al nome utente
+        const pool = PHOTOS.slice();
+        for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(rand() * (i + 1));
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
 
-      return PHOTOS
-        .map((p, i) => ({ giorno: days[i], foto: p.foto, frase: p.frase }))
-        .sort((a, b) => a.giorno - b.giorno);
+        // Prende le prime 24 foto del pool mescolato
+        const selezionate = pool.slice(0, NUM_GIORNI);
+
+        // Assegna i giorni 1..24 in un secondo ordine casuale, sempre seeded
+        const giorni = selezionate.map((_, i) => i + 1);
+        for (let i = giorni.length - 1; i > 0; i--) {
+            const j = Math.floor(rand() * (i + 1));
+            [giorni[i], giorni[j]] = [giorni[j], giorni[i]];
+        }
+
+        return selezionate
+            .map((p, i) => ({ giorno: giorni[i], foto: p.foto, frase: p.frase }))
+            .sort((a, b) => a.giorno - b.giorno);
     }
 
     /* =====================================================================
@@ -649,7 +670,8 @@ function suonoHorror() {
 
       contenutiAvvento.forEach((item) => {
         const isUnlocked = item.giorno <= maxDay;
-        const isOpened = openedDays.includes(item.giorno) && isUnlocked;
+          const isPast = !previewMode && item.giorno < maxDay;
+          const isOpened = isUnlocked && (isPast || openedDays.includes(item.giorno));
 
         const wrapper = document.createElement('div');
         wrapper.className = `door-wrapper ${isUnlocked ? 'unlocked' : 'locked'} ${isOpened ? 'opened' : ''}`;
