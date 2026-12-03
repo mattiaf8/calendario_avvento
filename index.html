@@ -670,8 +670,7 @@ function suonoHorror() {
 
       contenutiAvvento.forEach((item) => {
         const isUnlocked = item.giorno <= maxDay;
-          const isPast = !previewMode && item.giorno < maxDay;
-          const isOpened = isUnlocked && (isPast || openedDays.includes(item.giorno));
+        const isOpened = openedDays.includes(item.giorno);
 
         const wrapper = document.createElement('div');
         wrapper.className = `door-wrapper ${isUnlocked ? 'unlocked' : 'locked'} ${isOpened ? 'opened' : ''}`;
